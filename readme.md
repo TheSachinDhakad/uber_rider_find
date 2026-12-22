@@ -601,6 +601,4 @@ Backend Software Engineer
 
 **Technologies:** Java | Spring Boot | Microservices | Kafka | MySQL | Python
 
----
 
-**Note:** This README documents the current development setup and supplied API collection. Update repository URL, project directory names, and configuration values before publishing.
