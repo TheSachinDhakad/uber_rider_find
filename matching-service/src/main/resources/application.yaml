@@ -1,0 +1,90 @@
+#server:
+#    port: 8084
+#spring:
+#  application:
+#    name: matching-service
+#
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    consumer:
+#      group-id: matching-service-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      properties:
+#        spring:
+#          json:
+#            trusted:
+#              packages: "*"
+#            use:
+#              type:
+#                headers: false
+#            value:
+#              default:
+#                type: com.rideshare.matchingservice.event.RideRequestedEvent
+#
+#
+#location:
+#    service:
+#        url: http://localhost:8082
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health , info
+
+
+
+server:
+  port: 8084
+
+spring:
+  application:
+    name: matching-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    # Consumer: receive ride.requested
+    consumer:
+      group-id: matching-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+            use:
+              type:
+                headers: false
+            value:
+              default:
+                type: com.rideshare.matchingservice.event.RideRequestedEvent
+
+    # Producer: publish ride.matched
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      properties:
+        spring:
+          json:
+            add:
+              type:
+                headers: false
+
+location:
+  service:
+    url: http://localhost:8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
